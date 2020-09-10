@@ -39,4 +39,13 @@
     - We understood that `Task`, just like `Observable` is an object representing a timeline
     - So IObservable<Task> is actually `Timeline<Timline>` - or what we call **Second Order Observable** (just like a 2 dimensional array is a second order array).
     - The operator [`SelectMany` (**flatMap** in rxjs)](https://rxjs-dev.firebaseapp.com/api/operators/flatMap) can be used to transform a second order observable into a first order observable, so this is what we used to create an `IObservable<result>`
+* We noticed that when we slowly type the keyword, we cause many search operations to run, and each time a search ended, its result was displayed. 
+    - This was a problem because by the time the result have arrived, they did not match the current keyword
+    - We needed a way to dispose of results of searches that were already replaced by a new search
+    - We understood that this is what the [`Switch` (**switchAll** in rxjs)](https://rxjs-dev.firebaseapp.com/api/operators/switchAll) operator does.
+    - In rxJs there is also a [`switchMap`(https://rxjs-dev.firebaseapp.com/api/operators/switchMap)] operator, that combines `map` and `switch` together. 
+    - Once we changed `SelectMany` into `.Select.Switch` we saw that results for outdated searches were ignored
+* We noticed that when the user types a search word, we start a new search for every substring along the way. We preferred to only start a search once the user have stopped typing for awhile.
+    - We saw that `[Throttle (**debounceTime** in rxjs)](https://rxjs-dev.firebaseapp.com/api/operators/debounceTime) is an operator that filters out events that occur too frequently. You may decide a minimum time of idle before the next event is emitted.
 
+### To be concluded!
