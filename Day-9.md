@@ -19,7 +19,48 @@
         * The `RefCount` Operator
 * turning Hot into Cold
     * The `Replay` Operator
-    * 
+
+## High Order Observables
+* We have seen `SelectMany` also known as `FlatMap` and `MergeMap`
+* To avoid the context of the original observable, use another signature
+* The clear the code - use the query syntax
+
+## Aggregation
+* Sum, Count, Max, ToList - **All reactive!!!**
+* Scan and Aggragate
+
+## Partitioning and Combining
+* The `Zip` Operator
+* The `CombineLatest` Operator
+* The `WithLatestFrom` Operator
+* The `Concat` Operator
+    * Mind the Temperature!
+* The `Merge` Operator
+* Higher Order `Merge` and `Concat`
+* `Switch` Operator
+* The `Amb` Operator (Race)
+
+## Grouping 
+* `GroupBy` operator
+* `Buffer` and `Window`
+
+## Time Operators
+* The `Delay` Operator
+* The `Throttle` Operator
+* The `Sample` Operator
+* `ObserveOn` Operator
+
+## The RxDisposables
+* Empty disposable
+* Disposable.Create
+
+
+
+
+
+
+
+
 
 
     
