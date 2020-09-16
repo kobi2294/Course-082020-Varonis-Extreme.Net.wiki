@@ -69,8 +69,24 @@
 * We can test generation using `GC.GetGeneration`
 * We can use `GC.GetTotalMemory` to get the size of the heap
 
+# GC Settings and Heuristics
+* References:
+    - [MSDN Garbage Collection](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcserver-element?redirectedfrom=MSDN)
+    - [GC Configuration](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcconcurrent-element?redirectedfrom=MSDN)
+    - [Article on code project](https://www.codeproject.com/Tips/1252424/NET-Performance-Tip-Know-Your-Garbage-Collection-O)
+    - [Article on Medium about GC performance](https://medium.com/swlh/optimizing-garbage-collection-in-a-high-load-net-web-service-3bb620b444a7)
 
- 
+* The CLR supports 2 types of garbase collectors
+    - Server GC - Mostly suited for 4 processors
+    - Workstation GC - Mostly suited for single processor, or 2 processors
+* Concurrent GC
+    - Starting from .net 4.5, server garbage collection is concurrent. 
+    - Starting from .net 4.6.2, you can also configure if there is affinity between each processor and the heap, the heap count.
+* Configuring the GC
+    - You can set the GC type (server or workstation)
+    - you can enable and disable concurrent GC (for server GC)
+    - you can configure heap processor affinity and the heap count (for server GC)
+
 
 
 
