@@ -1,0 +1,68 @@
+# Memory Management
+* 4 memory areas
+    - Stack (per thread)
+    - Heap
+    - Static
+    - Code
+
+* Reachable Object Graph
+    - Starts from the Stacks and Static
+    - Walks through object references
+    - Objects that are not reachable are marked for collection
+
+* GC Runs when
+    - Memory Allocation Failed
+    - Application Shutdown
+    - Manually running GC
+
+* GC Does:
+    - Calculates the reachable object graph
+    - Releases unreachable objects
+    - Defragmantation of memory
+    - Updates references to objects that moved
+
+* GC Concurrency
+    - When the GC runs, all threads stop
+
+* Unmanaged Resources
+    - The GC only frees the managed memory
+    - There are other resources that are not managed (File streams, connections, and so on)
+    - In order to handle unmanaged resources, you can write a destructor (~ method)  which will be executed by the GC
+* Rules for writing destructors
+    - You cannot manually call a destructor, only the GC may call it
+    - You cannot pass parameters to the destructor and it has no return value (not even void)
+    - You cannot overload desctructors
+    - You cannot restrict access (public, protected, and so on)
+    - You cannot define destructor to Value types, since they reside on the stack and are therefore not desctructed
+    - Destcrutor of subclass runs before the destructor of the base class (opposite to constructor)
+
+# Destructor Example
+
+# IDisposable
+* Motivation:
+    - We have no control over when the destructor is called
+    - The destructor slows down the GC which blocks the application
+    - The order destructors are called is unpredictable
+* `IDisposable` is an interface for voluntary destruction
+* Usually, the destructor called `Dispose` to make sure the object is disposed when it is cleaned
+
+# Demo of IDisposable and Finalize
+* Create an object that frees resources both on destructor and on Dispose
+* Problem - we have freed the resources twice
+* Call `GC.SuprressFinalize(this)` on Dispose - this way the destructor will not run
+* Another option is to call Dispose from the Destructor and make sure dispose only really runs once.
+* What if we have internal disposable objects?
+    - When we are disposing our object, we need to also dispose the internal object
+    - But if the GC initiated the dispose, it is possible that the privates have already been destructed, so we cannot call any method on them
+    - So we add a boolean parameter to dispose so that disposing while GC is done non recursively
+* Keep a boolean `isDisposed` to make sure we are not disposed twice
+* Throw `ObjectDisposedException` when running method after disposal
+
+# `using` statements
+* Calls the `Dispose` method automatically
+* 
+
+
+
+
+
