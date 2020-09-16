@@ -59,8 +59,18 @@
 * Throw `ObjectDisposedException` when running method after disposal
 
 # `using` statements
-* Calls the `Dispose` method automatically
-* 
+* Calls the `Dispose` method automatically when leaving the block
+* Uses variable scope to prevent access to disposed object
+* Any termination of the block (using `return`, `throw`, `continue`, `break` are all different ways to exit block) will cause Dispose to run
+
+
+# GC Generations
+* The more times an object "survives" GC, the higher it's generation is, and it is assumed the it is more likely to survive the next GC
+* We can test generation using `GC.GetGeneration`
+* We can use `GC.GetTotalMemory` to get the size of the heap
+
+
+ 
 
 
 
