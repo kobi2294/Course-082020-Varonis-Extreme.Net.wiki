@@ -39,6 +39,8 @@
 # Destructor Example
 
 # IDisposable
+* References:
+    - [Great Answer on Stack Overflow](https://stackoverflow.com/questions/538060/proper-use-of-the-idisposable-interface)
 * Motivation:
     - We have no control over when the destructor is called
     - The destructor slows down the GC which blocks the application
@@ -86,6 +88,30 @@
     - You can set the GC type (server or workstation)
     - you can enable and disable concurrent GC (for server GC)
     - you can configure heap processor affinity and the heap count (for server GC)
+
+
+# Interesting things to do with IDisposable
+* BaseDisposable
+    - Support IsDisposed
+    - throws `ObjectDisposedException`
+    - supports destructor disposing
+    - supports isDisposing parameter
+    - Supports `Disposing` event (`INotifyDisposable interface`)
+* Empty Disposable
+* Disposable.Call
+* Convert to Observable (that does OnNext and OnComplete when the disposable disposes)
+* Implement a "DisposedBy" method
+
+# Other Examples 
+* Reference: 
+    - [Cool Examples](http://blog.ledochowski.pl/2017/04/interesting-uses-of-idisposable.html)
+* Create a disposable counter
+* Writing to the console with specific color
+* Calculate Time using the stopwatch
+* Create AsyncMutex
+* xml writer (using writer.Tag("a")) {Writer.Write("Hello")}
+
+
 
 
 
