@@ -1,4 +1,4 @@
-## Day 1 - Delegates, Events, Extension Methods and Enumerables
+## Day 01 - Delegates, Events, Extension Methods and Enumerables
 ### Projects:
 |     |     |
 | --- | --- |
