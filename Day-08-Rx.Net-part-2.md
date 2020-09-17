@@ -1,4 +1,4 @@
-## Day 8 - Reactive X - Part 2
+## Day 08 - Reactive X - Part 2
 ### Projects:
 |     |     |
 | --- | --- |
