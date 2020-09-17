@@ -1,4 +1,4 @@
-## Day 2 - Generics, Deferred Enumerables and LINQ
+## Day 02 - Generics, Deferred Enumerables and LINQ
 ### Projects:
 |     |     |
 | --- | --- |
