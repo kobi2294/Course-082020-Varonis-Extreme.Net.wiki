@@ -1,4 +1,4 @@
-## Day 6 - Introduction to TPL - Part 2
+## Day 06 - Introduction to TPL - Part 2
 ### Projects:
 |     |     |
 | --- | --- |
