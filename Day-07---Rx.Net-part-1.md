@@ -1,4 +1,4 @@
-## Day 7 - Reactive X - Part 1
+## Day 07 - Reactive X - Part 1
 ### Projects:
 |     |     |
 | --- | --- |
