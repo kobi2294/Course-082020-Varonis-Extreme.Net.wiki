@@ -1,4 +1,4 @@
-## Day 3 - Deep Dive into LINQ
+## Day 03 - Deep Dive into LINQ
 ### Projects:
 |     |     |
 | --- | --- |
